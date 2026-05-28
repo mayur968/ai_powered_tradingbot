@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Trading Bot Platform
 
 > ⚠️ **Risk Warning**: Trading involves substantial risk of loss. This platform is for educational and research purposes. Past performance does not guarantee future results. Never risk money you cannot afford to lose. Always paper trade before going live.
@@ -97,3 +98,7 @@ The platform enforces a paper trading firewall:
 - Live trading requires explicit user confirmation per session
 - Hard position limits enforced at execution layer
 - Emergency kill switch available at all times
+=======
+# ai_powered_tradingbot
+This is a genuinely ambitious system — an entire trading platform covering AI models, live data, risk management, backtesting, and frontend.
+>>>>>>> f5f598d4c844cddf8177153e475c7048a6cfd578
