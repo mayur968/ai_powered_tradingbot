@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+:root {
+  /* Terminal-grade color system */
+  --bg-void: #080a0e;
+  --bg-base: #0d1117;
+  --bg-surface: #111720;
+  --bg-raised: #161d2a;
+  --bg-overlay: #1c2535;
+  --bg-hover: #212d3e;
+
+  /* Grid lines & borders */
+  --border-dim: rgba(255,255,255,0.04);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-med: rgba(255,255,255,0.12);
+  --border-bright: rgba(255,255,255,0.2);
+
+  /* Signal colors */
+  --green: #00d992;
+  --green-dim: rgba(0,217,146,0.12);
+  --green-glow: rgba(0,217,146,0.25);
+  --red: #ff4d6a;
+  --red-dim: rgba(255,77,106,0.12);
+  --red-glow: rgba(255,77,106,0.25);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,0.12);
+  --blue: #4d9eff;
+  --blue-dim: rgba(77,158,255,0.12);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.12);
+
+  /* Text */
+  --text-primary: rgba(255,255,255,0.92);
+  --text-secondary: rgba(255,255,255,0.55);
+  --text-tertiary: rgba(255,255,255,0.28);
+  --text-accent: #f5a623;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout */
+  --sidebar-w: 240px;
+  --topbar-h: 52px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100%;
+}
+
+#__next { height: 100%; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-med); }
+
+/* Mono numbers everywhere prices appear */
+.mono { font-family: var(--font-mono); }
+
+/* Utility classes */
+.green { color: var(--green); }
+.red { color: var(--red); }
+.amber { color: var(--amber); }
+.blue { color: var(--blue); }
+.dim { color: var(--text-secondary); }
+.hint { color: var(--text-tertiary); }
+
+/* Pill badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+}
+.badge-long { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,217,146,0.2); }
+.badge-short { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,77,106,0.2); }
+.badge-paper { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,166,35,0.2); }
+.badge-live { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,77,106,0.3); }
+.badge-neutral { background: var(--bg-raised); color: var(--text-secondary); border: 1px solid var(--border-soft); }
+
+/* Card */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--amber); color: #000; border-color: var(--amber); }
+.btn-primary:hover { background: #fbb53a; }
+.btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border-soft); }
+.btn-ghost:hover { background: var(--bg-raised); color: var(--text-primary); border-color: var(--border-med); }
+.btn-danger { background: var(--red-dim); color: var(--red); border-color: rgba(255,77,106,0.3); }
+.btn-danger:hover { background: rgba(255,77,106,0.2); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* Input */
+.input {
+  background: var(--bg-base);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: var(--amber); }
+.input::placeholder { color: var(--text-tertiary); }
+
+/* Select */
+.select {
+  background: var(--bg-base);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Separator */
+.sep { border: none; border-top: 1px solid var(--border-dim); }
+
+/* Stat value */
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Pulse animation for live indicator */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.live-dot {
+  position: relative;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+/* Confidence bar */
+.conf-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+.conf-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* Scanline overlay for terminal feel */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  z-index: 9999;
+}
+
+/* Toast overrides */
+.toast-success { background: var(--bg-raised) !important; color: var(--green) !important; border: 1px solid rgba(0,217,146,0.2) !important; }
+.toast-error { background: var(--bg-raised) !important; color: var(--red) !important; border: 1px solid rgba(255,77,106,0.2) !important; }
